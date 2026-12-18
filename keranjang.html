@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Ruang Flora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#8F2638',
+                        sage: '#C65B70',
+                        cream: '#FFF8F6',
+                        softgreen: '#FCEBED'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream font-sans text-gray-800">
+<nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold text-forest">Ruang<span class="text-sage">Flora.</span></a>
+        <div class="flex items-center gap-5 text-sm font-medium">
+            <a href="katalog.html" class="hover:text-sage">Katalog</a>
+            <a href="pembayaran.html" class="text-forest hover:text-sage">Pembayaran</a>
+            <span class="relative text-forest" aria-label="Jumlah isi keranjang">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span data-cart-count class="absolute -top-2 -right-2 bg-sage text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </span>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-5xl mx-auto px-6 py-12 md:py-16">
+    <p class="text-sage font-bold text-sm mb-2">PESANANMU</p>
+    <h1 class="font-serif text-4xl text-forest mb-8">Keranjang Belanja</h1>
+
+    <div id="cartEmpty" class="hidden bg-white rounded-2xl p-10 text-center shadow-sm">
+        <p class="text-5xl mb-4" aria-hidden="true">🛒</p>
+        <h2 class="font-serif text-2xl text-forest">Keranjang masih kosong</h2>
+        <p class="text-gray-500 mt-2">Yuk, temukan tanaman favoritmu.</p>
+        <a href="katalog.html" class="inline-block mt-6 bg-forest text-white px-6 py-3 rounded-full hover:bg-red-900 transition">Jelajahi Katalog</a>
+    </div>
+
+    <div id="cartContent" class="hidden">
+        <div id="cartItems" class="space-y-4"></div>
+        <div class="bg-white rounded-2xl p-6 mt-6 shadow-sm">
+            <div class="flex justify-between items-center text-lg">
+                <span class="font-semibold text-gray-600">Subtotal</span>
+                <strong id="cartSubtotal" class="text-forest"></strong>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">Ongkos kirim akan dikonfirmasi saat pesanan diproses.</p>
+            <a href="pembayaran.html" class="block text-center mt-6 bg-forest text-white px-6 py-3 rounded-full hover:bg-red-900 transition">Lanjut ke Pembayaran</a>
+        </div>
+    </div>
+</main>
+
+<script src="assets/js/script.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>

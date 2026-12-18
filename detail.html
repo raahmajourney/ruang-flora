@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Tanaman - Ruang Flora</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#8F2638',
+                        sage: '#C65B70',
+                        cream: '#FFF8F6',
+                        softgreen: '#FCEBED'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream font-sans text-gray-800">
+
+<!-- NAVBAR -->
+<nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+        <a href="index.html" class="text-2xl font-bold text-forest">
+            Ruang<span class="text-sage">Flora.</span>
+        </a>
+
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="index.html" class="hover:text-sage">Beranda</a>
+            <a href="katalog.html" class="text-forest font-bold">Katalog</a>
+            <a href="index.html#kategori" class="hover:text-sage">Kategori</a>
+            <a href="index.html#tentang" class="hover:text-sage">Tentang Kami</a>
+        </div>
+
+        <a href="katalog.html"
+           class="border border-forest text-forest px-5 py-2 rounded-full text-sm hover:bg-forest hover:text-white transition">
+            Kembali
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- BREADCRUMB -->
+<div class="max-w-7xl mx-auto px-6 pt-8">
+    <div class="text-sm text-gray-500">
+        <a href="index.html" class="hover:text-forest">Beranda</a>
+        <span class="mx-2">/</span>
+        <a href="katalog.html" class="hover:text-forest">Katalog</a>
+        <span class="mx-2">/</span>
+        <span class="text-forest font-semibold">Detail Tanaman</span>
+    </div>
+</div>
+
+
+<!-- DETAIL TANAMAN -->
+<section class="max-w-7xl mx-auto px-6 py-10">
+
+    <div id="detailContent">
+
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+
+            <!-- GAMBAR TANAMAN -->
+            <div>
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm">
+                    <img id="plantImage"
+                         src=""
+                         alt="Foto tanaman"
+                         class="w-full h-[350px] md:h-[520px] object-cover">
+                </div>
+
+                <div class="mt-5 bg-softgreen rounded-2xl p-5">
+                    <p class="text-forest font-semibold text-sm">
+                        🌺 Koleksi Ruang Flora
+                    </p>
+                    <p class="text-gray-600 text-sm mt-2">
+                        Temukan keindahan dan keunikan setiap tanaman
+                        untuk mempercantik lingkunganmu.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- INFORMASI TANAMAN -->
+            <div>
+
+                <span id="plantCategory"
+                      class="inline-block bg-softgreen text-forest px-4 py-2 rounded-full text-xs font-bold mb-5">
+                    KATEGORI TANAMAN
+                </span>
+
+                <h1 id="plantName"
+                    class="font-serif text-4xl md:text-5xl text-forest leading-tight">
+                    Nama Tanaman
+                </h1>
+
+                <p id="plantDescription"
+                   class="text-gray-500 leading-relaxed mt-5">
+                    Deskripsi tanaman.
+                </p>
+
+                <!-- HARGA -->
+                <div class="border-y border-gray-200 py-6 mt-7">
+                    <p class="text-sm text-gray-500 mb-2">
+                        Harga Tanaman
+                    </p>
+
+                    <h2 id="plantPrice"
+                        class="text-3xl font-bold text-forest">
+                        Rp0
+                    </h2>
+                </div>
+
+
+                <!-- INFORMASI SINGKAT -->
+                <div class="grid grid-cols-2 gap-4 mt-7">
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm">
+                        <div class="text-2xl mb-3">🌱</div>
+
+                        <p class="text-xs text-gray-400">
+                            Kategori
+                        </p>
+
+                        <h3 id="infoCategory"
+                            class="font-bold text-forest mt-1">
+                            Tanaman
+                        </h3>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm">
+                        <div class="text-2xl mb-3">🪴</div>
+
+                        <p class="text-xs text-gray-400">
+                            Perawatan
+                        </p>
+
+                        <h3 id="plantCare"
+                            class="font-bold text-forest mt-1">
+                            Mudah
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <!-- DESKRIPSI LENGKAP -->
+                <div class="mt-8">
+
+                    <h2 class="font-serif text-2xl text-forest mb-4">
+                        Tentang Tanaman
+                    </h2>
+
+                    <p id="plantFullDescription"
+                       class="text-gray-600 leading-relaxed">
+                        Informasi lengkap tanaman.
+                    </p>
+
+                </div>
+
+
+                <!-- TINGKAT PERAWATAN -->
+                <div class="mt-8 bg-white rounded-2xl p-6 shadow-sm">
+
+                    <h3 class="font-bold text-forest mb-4">
+                        Informasi Perawatan
+                    </h3>
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">
+                            Tingkat Kesulitan
+                        </span>
+
+                        <span id="careBadge"
+                              class="bg-softgreen text-forest px-4 py-2 rounded-full text-xs font-bold">
+                            Mudah
+                        </span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-4 pt-4">
+                        <p class="text-sm text-gray-500">
+                            Sesuaikan perawatan tanaman dengan karakteristik
+                            dan kebutuhan masing-masing tanaman.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- TOMBOL -->
+                <div class="flex flex-wrap gap-3 mt-8">
+
+                    <a href="katalog.html"
+                       class="flex-1 text-center bg-forest text-white px-6 py-4 rounded-full hover:bg-red-900 transition font-semibold">
+                        ← Kembali ke Katalog
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TANAMAN TIDAK DITEMUKAN -->
+    <div id="notFound" class="hidden text-center py-20">
+
+        <div class="text-6xl mb-5">🌺</div>
+
+        <h2 class="font-serif text-3xl text-forest">
+            Tanaman Tidak Ditemukan
+        </h2>
+
+        <p class="text-gray-500 mt-3">
+            Maaf, informasi tanaman yang kamu cari tidak tersedia.
+        </p>
+
+        <a href="katalog.html"
+           class="inline-block mt-7 bg-forest text-white px-7 py-3 rounded-full hover:bg-red-900 transition">
+            Kembali ke Katalog
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-forest text-white py-9 mt-10">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <h2 class="text-2xl font-bold">
+            Ruang<span class="text-rose-200">Flora.</span>
+        </h2>
+
+        <p class="text-rose-100 text-sm mt-3">
+            Temukan Keindahan, Hadirkan Kehidupan.
+        </p>
+
+        <div class="border-t border-white/20 mt-6 pt-6 text-xs text-rose-100">
+            © 2026 Ruang Flora. Seluruh Hak Dilindungi.
+        </div>
+
+    </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+<script src="assets/js/detail.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katalog Tanaman - Ruang Flora</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#8F2638',
+                        sage: '#C65B70',
+                        cream: '#FFF8F6',
+                        softgreen: '#FCEBED'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream font-sans text-gray-800">
+
+<!-- NAVBAR -->
+<nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+        <a href="index.html" class="text-2xl font-bold text-forest">
+            Ruang<span class="text-sage">Flora.</span>
+        </a>
+
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="index.html" class="hover:text-sage">Beranda</a>
+            <a href="katalog.html" class="text-forest font-bold">Katalog</a>
+            <a href="index.html#kategori" class="hover:text-sage">Kategori</a>
+            <a href="index.html#tentang" class="hover:text-sage">Tentang Kami</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="pembayaran.html"
+               class="hidden sm:block text-sm font-semibold text-forest hover:text-sage">
+                Pembayaran
+            </a>
+            <a href="keranjang.html"
+               class="relative text-forest hover:text-sage transition"
+               aria-label="Keranjang Belanja">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span data-cart-count class="absolute -top-2 -right-2 bg-sage text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </a>
+            <a href="index.html"
+               class="border border-forest text-forest px-5 py-2 rounded-full text-sm hover:bg-forest hover:text-white transition">
+                Kembali
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- HEADER -->
+<section class="bg-softgreen py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <p class="text-sage font-bold text-sm mb-3">
+            KOLEKSI TANAMAN KAMI
+        </p>
+
+        <h1 class="font-serif text-4xl md:text-5xl text-forest mb-5">
+            Jelajahi Katalog Tanaman
+        </h1>
+
+        <p class="text-gray-600 max-w-xl mx-auto">
+            Temukan berbagai tanaman hias dengan karakteristik
+            dan keindahan yang berbeda.
+        </p>
+
+    </div>
+</section>
+
+<!-- KATALOG -->
+<section class="max-w-7xl mx-auto px-6 py-14">
+
+    <!-- SEARCH -->
+    <div class="bg-white p-5 md:p-7 rounded-2xl shadow-sm mb-8">
+
+        <div class="grid md:grid-cols-4 gap-4">
+
+            <div class="md:col-span-2">
+                <label class="text-sm font-semibold text-forest block mb-2">
+                    Cari Tanaman
+                </label>
+
+                <input type="text" id="searchInput"
+                    placeholder="Cari nama tanaman..."
+                    class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-sage focus:ring-2 focus:ring-rose-100">
+            </div>
+
+            <div>
+                <label class="text-sm font-semibold text-forest block mb-2">
+                    Kategori
+                </label>
+
+                <select id="categoryFilter"
+                    class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-sage focus:ring-2 focus:ring-rose-100">
+
+                    <option value="">Semua Kategori</option>
+                    <option value="Daun">Tanaman Daun</option>
+                    <option value="Bunga">Tanaman Bunga</option>
+                    <option value="Gantung">Tanaman Gantung</option>
+                    <option value="Indoor">Tanaman Indoor</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="text-sm font-semibold text-forest block mb-2">
+                    Perawatan
+                </label>
+
+                <select id="careFilter"
+                    class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-sage focus:ring-2 focus:ring-rose-100">
+
+                    <option value="">Semua Tingkat</option>
+                    <option value="Mudah">Mudah</option>
+                    <option value="Sedang">Sedang</option>
+                    <option value="Sulit">Sulit</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-5">
+
+            <p class="text-sm text-gray-500">
+                Urutkan harga:
+            </p>
+
+            <div class="flex gap-3">
+
+                <select id="sortFilter"
+                    class="border border-gray-200 rounded-xl px-4 py-2 text-sm bg-white focus:border-sage outline-none">
+
+                    <option value="default">Terbaru</option>
+                    <option value="low">Harga Terendah</option>
+                    <option value="high">Harga Tertinggi</option>
+                    <option value="name">Nama A-Z</option>
+
+                </select>
+
+                <button id="resetBtn"
+                    class="text-sm text-forest font-semibold px-3 hover:text-sage transition">
+                    Reset
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JUMLAH PRODUK -->
+    <div class="flex justify-between items-center mb-7">
+        <div>
+            <h2 class="font-serif text-2xl text-forest">
+                Koleksi Tanaman
+            </h2>
+
+            <p class="text-sm text-gray-500 mt-1">
+                Pilihan tanaman terbaik untukmu.
+            </p>
+        </div>
+
+        <span id="productCount"
+            class="bg-softgreen text-forest px-4 py-2 rounded-full text-xs font-bold">
+            12 Tanaman
+        </span>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div id="productGrid"
+         class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    </div>
+
+    <!-- EMPTY MESSAGE -->
+    <div id="emptyMessage"
+         class="hidden bg-white rounded-2xl p-12 text-center mt-5">
+
+        <div class="text-5xl mb-4">🌺</div>
+
+        <h3 class="text-xl font-bold text-forest">
+            Tanaman Tidak Ditemukan
+        </h3>
+
+        <p class="text-sm text-gray-500 mt-2">
+            Coba kata kunci atau filter lainnya.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- TANAMAN REKOMENDASI -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+
+    <!-- JUDUL -->
+    <div class="flex justify-between items-end mb-8">
+        <div>
+            <p class="text-sage font-bold text-sm mb-2">
+                PILIHAN FAVORIT
+            </p>
+
+            <h2 class="font-serif text-3xl md:text-4xl text-forest">
+                Tanaman Rekomendasi
+            </h2>
+
+            <p class="text-gray-500 text-sm mt-2">
+                Tanaman pilihan yang paling disukai pecinta tanaman.
+            </p>
+        </div>
+
+        <a href="katalog.html"
+           class="hidden md:inline-block text-forest font-semibold text-sm hover:text-sage">
+            Lihat Semua →
+        </a>
+    </div>
+
+
+    <!-- GRID PRODUK -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+
+        <!-- PRODUK 1 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+
+            <div class="relative overflow-hidden">
+                <img src="assets/img/rekomendasi1.jpg"
+                     class="w-full h-52 object-cover group-hover:scale-105 transition duration-500"
+                     alt="Anthurium">
+
+                <span class="absolute top-3 left-3 bg-forest text-white text-xs px-3 py-1.5 rounded-full">
+                    Best Seller
+                </span>
+            </div>
+
+            <div class="p-4">
+
+                <div class="text-yellow-500 text-sm mb-2">
+                    ★★★★★ <span class="text-gray-400">(4.9)</span>
+                </div>
+
+                <p class="text-xs text-sage font-semibold mb-1">
+                    TANAMAN BUNGA
+                </p>
+
+                <h3 class="font-bold text-forest text-lg">
+                    Anthurium
+                </h3>
+
+                <p class="text-gray-500 text-xs mt-1">
+                    Bunga eksotis dengan tampilan elegan.
+                </p>
+
+                <div class="flex justify-between items-center mt-4">
+                    <span class="font-bold text-forest">
+                        Rp120.000
+                    </span>
+
+                    <a href="detail.html?id=8"
+                       class="text-xs bg-forest text-white px-3 py-2 rounded-full hover:bg-red-900 transition">
+                        Detail
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PRODUK 2 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+
+            <div class="relative overflow-hidden">
+                <img src="assets/img/rekomendasi2.jpg"
+                     class="w-full h-52 object-cover group-hover:scale-105 transition duration-500"
+                     alt="Anggrek Bulan">
+
+                <span class="absolute top-3 left-3 bg-pink-600 text-white text-xs px-3 py-1.5 rounded-full">
+                    Rekomendasi
+                </span>
+            </div>
+
+            <div class="p-4">
+
+                <div class="text-yellow-500 text-sm mb-2">
+                    ★★★★★ <span class="text-gray-400">(4.8)</span>
+                </div>
+
+                <p class="text-xs text-sage font-semibold mb-1">
+                    TANAMAN BUNGA
+                </p>
+
+                <h3 class="font-bold text-forest text-lg">
+                    Anggrek Bulan
+                </h3>
+
+                <p class="text-gray-500 text-xs mt-1">
+                    Bunga cantik dengan kelopak yang anggun.
+                </p>
+
+                <div class="flex justify-between items-center mt-4">
+                    <span class="font-bold text-forest">
+                        Rp50.000
+                    </span>
+
+                    <a href="detail.html?id=2"
+                       class="text-xs bg-forest text-white px-3 py-2 rounded-full hover:bg-red-900 transition">
+                        Detail
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PRODUK 3 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+
+            <div class="relative overflow-hidden">
+                <img src="assets/img/rekomendasi3.jpg"
+                     class="w-full h-52 object-cover group-hover:scale-105 transition duration-500"
+                     alt="Peace Lily">
+
+                <span class="absolute top-3 left-3 bg-forest text-white text-xs px-3 py-1.5 rounded-full">
+                    Favorit
+                </span>
+            </div>
+
+            <div class="p-4">
+
+                <div class="text-yellow-500 text-sm mb-2">
+                    ★★★★★ <span class="text-gray-400">(4.7)</span>
+                </div>
+
+                <p class="text-xs text-sage font-semibold mb-1">
+                    TANAMAN BUNGA
+                </p>
+
+                <h3 class="font-bold text-forest text-lg">
+                    Peace Lily
+                </h3>
+
+                <p class="text-gray-500 text-xs mt-1">
+                    Bunga putih yang memberikan kesan tenang.
+                </p>
+
+                <div class="flex justify-between items-center mt-4">
+                    <span class="font-bold text-forest">
+                        Rp65.000
+                    </span>
+
+                    <a href="detail.html?id=4"
+                       class="text-xs bg-forest text-white px-3 py-2 rounded-full hover:bg-red-900 transition">
+                        Detail
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PRODUK 4 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
+
+            <div class="relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=600"
+                     class="w-full h-52 object-cover group-hover:scale-105 transition duration-500"
+                     alt="Lavender">
+
+                <span class="absolute top-3 left-3 bg-pink-600 text-white text-xs px-3 py-1.5 rounded-full">
+                    Pilihan Kami
+                </span>
+            </div>
+
+            <div class="p-4">
+
+                <div class="text-yellow-500 text-sm mb-2">
+                    ★★★★☆ <span class="text-gray-400">(4.6)</span>
+                </div>
+
+                <p class="text-xs text-sage font-semibold mb-1">
+                    TANAMAN BUNGA
+                </p>
+
+                <h3 class="font-bold text-forest text-lg">
+                    Lavender
+                </h3>
+
+                <p class="text-gray-500 text-xs mt-1">
+                    Bunga berwarna ungu dengan aroma khas.
+                </p>
+
+                <div class="flex justify-between items-center mt-4">
+                    <span class="font-bold text-forest">
+                        Rp55.000
+                    </span>
+
+                    <a href="detail.html?id=12"
+                       class="text-xs bg-forest text-white px-3 py-2 rounded-full hover:bg-red-900 transition">
+                        Detail
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-8 md:hidden">
+        <a href="katalog.html"
+           class="inline-block bg-forest text-white px-7 py-3 rounded-full text-sm">
+            Lihat Semua Tanaman →
+        </a>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-forest text-white py-9 mt-10">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <h2 class="text-2xl font-bold">
+            Ruang<span class="text-rose-200">Flora.</span>
+        </h2>
+
+        <p class="text-rose-100 text-sm mt-3">
+            Temukan Keindahan, Hadirkan Kehidupan.
+        </p>
+
+        <div class="border-t border-white/20 mt-6 pt-6 text-xs text-rose-100">
+            © 2026 Ruang Flora. Seluruh Hak Dilindungi.
+        </div>
+
+    </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

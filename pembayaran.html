@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Ruang Flora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#8F2638',
+                        sage: '#C65B70',
+                        cream: '#FFF8F6',
+                        softgreen: '#FCEBED'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream font-sans text-gray-800">
+<nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="text-2xl font-bold text-forest">Ruang<span class="text-sage">Flora.</span></a>
+        <div class="flex items-center gap-5 text-sm font-medium">
+            <a href="katalog.html" class="hover:text-sage">Katalog</a>
+            <a href="keranjang.html" class="hover:text-sage">Keranjang (<span data-cart-count>0</span>)</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-5xl mx-auto px-6 py-12 md:py-16">
+    <p class="text-sage font-bold text-sm mb-2">LANGKAH TERAKHIR</p>
+    <h1 class="font-serif text-4xl text-forest mb-8">Pembayaran</h1>
+
+    <div id="paymentEmpty" class="hidden bg-white rounded-2xl p-10 text-center shadow-sm">
+        <h2 class="font-serif text-2xl text-forest">Belum ada produk untuk dibayar</h2>
+        <p class="text-gray-500 mt-2">Tambahkan tanaman ke keranjang sebelum melanjutkan.</p>
+        <a href="katalog.html" class="inline-block mt-6 bg-forest text-white px-6 py-3 rounded-full hover:bg-red-900 transition">Kembali ke Katalog</a>
+    </div>
+
+    <div id="paymentContent" class="hidden grid md:grid-cols-5 gap-6">
+        <form id="paymentForm" class="md:col-span-3 bg-white rounded-2xl p-6 md:p-8 shadow-sm">
+            <h2 class="font-serif text-2xl text-forest mb-5">Informasi Pengiriman</h2>
+            <label for="customerName" class="block text-sm font-semibold mb-2">Nama penerima</label>
+            <input id="customerName" name="customerName" required class="w-full border border-gray-200 rounded-xl px-4 py-3 mb-5 outline-none focus:border-sage">
+            <label for="customerAddress" class="block text-sm font-semibold mb-2">Alamat lengkap</label>
+            <textarea id="customerAddress" name="customerAddress" required rows="3" class="w-full border border-gray-200 rounded-xl px-4 py-3 mb-6 outline-none focus:border-sage"></textarea>
+
+            <h2 class="font-serif text-2xl text-forest mb-4">Pilih Metode Pembayaran</h2>
+            <div class="space-y-3">
+                <label class="flex items-center gap-3 border border-gray-200 rounded-xl p-4 cursor-pointer hover:border-sage">
+                    <input type="radio" name="paymentMethod" value="Transfer Bank" required class="accent-forest">
+                    <span><strong class="block">Transfer Bank</strong><small class="text-gray-500">BCA, Mandiri, atau BNI</small></span>
+                </label>
+                <label class="flex items-center gap-3 border border-gray-200 rounded-xl p-4 cursor-pointer hover:border-sage">
+                    <input type="radio" name="paymentMethod" value="E-Wallet" class="accent-forest">
+                    <span><strong class="block">E-Wallet</strong><small class="text-gray-500">GoPay, OVO, atau DANA</small></span>
+                </label>
+                <label class="flex items-center gap-3 border border-gray-200 rounded-xl p-4 cursor-pointer hover:border-sage">
+                    <input type="radio" name="paymentMethod" value="Bayar di Tempat" class="accent-forest">
+                    <span><strong class="block">Bayar di Tempat</strong><small class="text-gray-500">Bayar saat pesanan diterima</small></span>
+                </label>
+            </div>
+            <p class="text-xs text-gray-500 mt-5">Mode demo: pembayaran belum diproses melalui penyedia pembayaran.</p>
+            <button type="submit" class="w-full mt-5 bg-forest text-white px-6 py-3 rounded-full hover:bg-red-900 transition">Buat Pesanan</button>
+        </form>
+
+        <aside class="md:col-span-2 bg-white rounded-2xl p-6 shadow-sm h-fit">
+            <h2 class="font-serif text-2xl text-forest mb-4">Ringkasan Pesanan</h2>
+            <div id="paymentItems" class="space-y-3"></div>
+            <div class="flex justify-between border-t border-gray-100 pt-4 mt-4 font-bold">
+                <span>Total</span>
+                <span id="paymentTotal" class="text-forest"></span>
+            </div>
+        </aside>
+    </div>
+
+    <p id="paymentNotice" role="status" class="hidden bg-softgreen text-forest rounded-2xl p-6 mt-6"></p>
+</main>
+
+<script src="assets/js/script.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>
